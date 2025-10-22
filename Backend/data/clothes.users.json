@@ -1,0 +1,155 @@
+[{
+  "_id": {
+    "$oid": "6760132b13787b4f5168ffbb"
+  },
+  "name": "haha",
+  "email": "haha@gmail.com",
+  "password": "$2b$10$87EaHABbtmQgEgAN59S3h.4ZirG2NJAzwOUMkAW4YBsUIm7PHDsRO",
+  "address": "Da Nang",
+  "phonenumber": "0905123456",
+  "role": 1,
+  "cart": [],
+  "createdAt": {
+    "$date": "2024-12-16T11:46:51.174Z"
+  },
+  "updatedAt": {
+    "$date": "2024-12-16T11:46:51.174Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6760152313787b4f5168ffe9"
+  },
+  "name": "huhu",
+  "email": "huhu@gmail.com",
+  "password": "$2b$10$hHPgUEdBlSgK.VAAqnNwiudtvm4CYZeI.LqDzaepjUMK7.NhkDNSy",
+  "address": "Da Nang",
+  "phonenumber": "0905123456",
+  "role": 0,
+  "cart": [
+    {
+      "_id": "6760144513787b4f5168ffd3",
+      "product_id": "sp01",
+      "title": "sản phẩm số 1 nè",
+      "price": 14,
+      "description": "hihihihihihi",
+      "content": "heheheheheh",
+      "images": {
+        "public_id": "test/l1hu0wgaagbi8s1azr6a",
+        "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734349874/test/l1hu0wgaagbi8s1azr6a.jpg"
+      },
+      "category": "6760142413787b4f5168ffce",
+      "checked": false,
+      "sold": 0,
+      "createdAt": "2024-12-16T11:51:33.835Z",
+      "updatedAt": "2024-12-16T11:51:33.835Z",
+      "__v": 0,
+      "quantity": 5
+    }
+  ],
+  "createdAt": {
+    "$date": "2024-12-16T11:55:15.591Z"
+  },
+  "updatedAt": {
+    "$date": "2024-12-16T14:57:30.756Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "676039cf13787b4f516902ba"
+  },
+  "name": "gggg",
+  "email": "gg@gmail.com",
+  "password": "$2b$10$n9HqNVwuZU6dwDi.nE0g5.uwVKWC4gnK0T0GLW.w0ADDNILXID.9W",
+  "address": "gg3456",
+  "phonenumber": "0905123456",
+  "role": 0,
+  "cart": [
+    {
+      "_id": "676027fe13787b4f51690115",
+      "product_id": "55555555555",
+      "title": "yyyyyyyyyyyyyyyy",
+      "price": 8888,
+      "description": "99999999999999",
+      "content": "ppppppppppppppp",
+      "images": {
+        "public_id": "test/i1dyvbnsuxtsxujgldvt",
+        "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734354937/test/i1dyvbnsuxtsxujgldvt.jpg"
+      },
+      "category": "6760142413787b4f5168ffce",
+      "checked": false,
+      "sold": 0,
+      "createdAt": "2024-12-16T13:15:42.191Z",
+      "updatedAt": "2024-12-16T13:15:42.191Z",
+      "__v": 0,
+      "quantity": 1
+    }
+  ],
+  "createdAt": {
+    "$date": "2024-12-16T14:31:43.532Z"
+  },
+  "updatedAt": {
+    "$date": "2024-12-16T14:33:59.248Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6760416913787b4f51690390"
+  },
+  "name": "hoa hong",
+  "email": "hoahong@gmail.com",
+  "password": "$2b$10$8fgPjoi3Z9g8.fLzoDKPrOI0oEs7P336nq2gMDrCnzd2XayfQPj1C",
+  "address": "Da Nang",
+  "phonenumber": "0905123456",
+  "role": 0,
+  "cart": [],
+  "createdAt": {
+    "$date": "2024-12-16T15:04:09.835Z"
+  },
+  "updatedAt": {
+    "$date": "2024-12-16T15:04:09.835Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6760430c13787b4f516903a3"
+  },
+  "name": "rose",
+  "email": "rose@gmail.com",
+  "password": "$2b$10$R5c788bEXBru1FMAo7yhuuHVheUylXpX7nYigkQqEU03O7lDy/paO",
+  "address": "Da Nang",
+  "phonenumber": "0905123456",
+  "role": 0,
+  "cart": [
+    {
+      "_id": "67603f8513787b4f51690360",
+      "product_id": "11",
+      "title": "mũ số 2",
+      "price": 232000,
+      "description": "Mũ số 2 đẹp lắm nha",
+      "content": "Có nhiều màu, nhiều kích thước lắm nha",
+      "images": {
+        "public_id": "test/wgdvqig1trux2mqh1f4i",
+        "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360970/test/wgdvqig1trux2mqh1f4i.jpg"
+      },
+      "category": "67603b9c13787b4f5169031c",
+      "checked": false,
+      "sold": 0,
+      "createdAt": "2024-12-16T14:56:05.257Z",
+      "updatedAt": "2024-12-16T14:56:05.257Z",
+      "__v": 0,
+      "quantity": 2
+    }
+  ],
+  "createdAt": {
+    "$date": "2024-12-16T15:11:08.808Z"
+  },
+  "updatedAt": {
+    "$date": "2024-12-16T15:12:14.934Z"
+  },
+  "__v": 0
+}]

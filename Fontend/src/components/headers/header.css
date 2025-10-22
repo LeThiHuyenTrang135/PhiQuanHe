@@ -1,0 +1,128 @@
+header {
+    min-height: 70px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    background-color: #12b3cf;
+}
+
+header .logo {
+    flex: 1;
+    margin-left: 50px;
+}
+
+header .logo > h1 > a {
+    color: white;
+}
+
+header .a {
+    text-transform: uppercase;
+    color: #555;
+}
+
+header ul li {
+    display: inline-block;
+    padding: 0 20px;
+    font-weight: 700;
+}
+
+header ul li a {
+    color: white;
+}
+
+header ul li:hover {
+    opacity: 1;
+}
+
+.menu {
+    display: none;
+}
+
+.cart-icon {
+    position: relative;
+    margin-right: 20px;
+}
+
+.cart-icon > a > img {
+    color: white;
+}
+
+.cart-icon span {
+    background: crimson;
+    border-radius: 20px;
+    color: white;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 5px 7px;
+    font-size: 10px;
+}
+
+ul li {
+    position: relative;
+}
+
+ul li a {
+    text-decoration: none;
+    color: #333;
+    padding: 10px 15px;
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+ul li a:hover {
+    color: #555;
+    border-radius: 5px;
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+}
+
+.menu {
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+.header-menu {
+    list-style: none;
+    padding: 0;
+    display: flex;
+}
+
+.header-menu li {
+    margin: 0 10px;
+}
+
+.menu-active {
+    left: 0;
+}
+
+.menu-inactive {
+    left: -100%;
+}
+
+.menu-container {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    background-color: #333;
+    color: white;
+    height: 100%;
+    width: 250px;
+    transition: left 0.3s ease-in-out;
+}
