@@ -39,11 +39,11 @@ function OrderHistory() {
         <table>
             <thead>
                 <tr>
-                    <th>Payment ID</th>
-                    <th>Date of Purchased</th>
+                    <th style={{fontWeight: "bold", color: "black"}}>Payment ID</th>
+                    <th style={{fontWeight: "bold", color: "black"}}>Date of Purchased</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody style={{color: 'black'}}>
                 {
                     history.map(items => (
                         <tr key={items._id}>

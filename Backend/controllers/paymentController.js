@@ -13,15 +13,23 @@ const paymentController = {
     },
     createPayment: async(req, res) => {
         try {
+            console.log("req.user:", req.user);
+            console.log("req.body:", req.body);
             const user = await Users.findById(req.user.id).select('name email address phonenumber')
             if(!user) return res.status(400).json({msg: "User does not exits."})
 
-            const {cart} = req.body;
+            const {cart, paymentID, address} = req.body;
 
-            const {_id, name, email, address, phonenumber} = user;
+            const {_id, name, email, phonenumber} = user;
 
             const newPayment = new Payments({
-                user_id: _id, name, email, address, phonenumber, cart
+                user_id: _id, 
+                name, 
+                email, 
+                address, 
+                phonenumber, 
+                cart,
+                status: true
             });
 
             cart.filter(item => {
