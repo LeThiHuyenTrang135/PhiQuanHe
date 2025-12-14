@@ -1,10 +1,15 @@
-import React, { useContext, useState } from "react";
+import  { useContext, useState } from "react";
 import { GlobalState } from "../../../GlobalState";
 import ProductItem from "../utils/productitem/ProductItem";
 import Loading from "../utils/loading/Loading";
 import axios from "axios";
 import Filters from "./Filters";
 import LoadMore from "./LoadMore";
+import Hero from "../../hero/Hero";
+import Banner from "../../banner/Banner";
+import Instagram from "../../home/Instagram";
+import LatestBlog from "../../home/LatestBlog";
+import Footer from "../../footer/Footer";
 
 function Products() {
     const state = useContext(GlobalState);
@@ -69,6 +74,12 @@ function Products() {
 
     return (
         <>
+        <div id="product-section">
+        <Hero />
+      {/* BANNER SLIDER */}
+  
+
+      {/* GRID SẢN PHẨM CŨ – GIỮ NGUYÊN */}
             <Filters />
 
             {isAdmin && (
@@ -84,21 +95,14 @@ function Products() {
                     </span>
                 </div>
             )}
-            <div className="products">
-                {products.map((product) => {
-                    return (
-                        <ProductItem
-                            key={product._id}
-                            product={product}
-                            isAdmin={isAdmin}
-                            deleteProduct={deleteProduct}
-                            handleCheck={handleCheck}
-                        />
-                    );
-                })}
-            </div>
+    <Banner products={products.slice(0, 8)} />
             <LoadMore />
             {products.length === 0 && <Loading />}
+            </div>
+             <Instagram />
+    <LatestBlog />
+
+    <Footer />
         </>
     );
 }

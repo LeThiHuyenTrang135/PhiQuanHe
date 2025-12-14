@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import  {useState, useEffect} from 'react'
 import axios from 'axios'
 
 function UserAPI(token) {
@@ -8,25 +8,33 @@ function UserAPI(token) {
   const [history, setHistory] = useState([])
 
   useEffect(() => {
-    if(token) {
-        const getUser = async () => {
-            try {
-                const res = await axios.get('/user/infor', {
-                    headers: {Authorization: token}
-                })
+  if (!token) {
+    setIsLogged(false)
+    setIsAdmin(false)
+    setCart([])
+    return
+  }
 
-                setIsLogged(true)
-                res.data.role === 1 ? setIsAdmin(true) : setIsAdmin(false)
+  const getUser = async () => {
+    try {
+      const res = await axios.get('/user/infor', {
+        headers: { Authorization: token }
+      })
 
-                setCart(res.data.cart)
-                
-            } catch (err) {
-                alert(err.response.data.msg)
-            }
-        }
-        getUser()
+      setIsLogged(true)
+      setIsAdmin(res.data.role === 1)
+      setCart(res.data.cart)
+    } catch (err) {
+      console.log("Token invalid or expired")
+      setIsLogged(false)
+      setIsAdmin(false)
+      setCart([])
     }
-  },[token])
+  }
+
+  getUser()
+}, [token])
+
 
   const addCart = async (product) => {
     if(!isLogged) return alert("Please login to continue buying")

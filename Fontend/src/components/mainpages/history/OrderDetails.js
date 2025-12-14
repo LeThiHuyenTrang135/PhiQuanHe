@@ -16,7 +16,7 @@ function OrderDetails() {
     }
   }, [params.id, history])
 
-  const VND = new Intl.NumberFormat('vi-VN', 
+const VND = new Intl.NumberFormat('vi-VN', {
     style: 'currency',
     currency: 'VND',
   });

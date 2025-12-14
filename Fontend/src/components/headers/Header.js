@@ -64,7 +64,7 @@ function Header() {
 
                 <div className="logo">
                     <h1>
-                        <Link to="/">{isAdmin ? "ADMIN" : "Rose Shop"}</Link>
+                        <Link to="/">{isAdmin ? "ADMIN" : "La Rosa"}</Link>
                     </h1>
                 </div>
 
@@ -97,6 +97,7 @@ function Header() {
                         </Link>
                     </div>
                 )}
+                
             </header>
         </div>
     );

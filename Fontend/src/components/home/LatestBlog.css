@@ -1,0 +1,128 @@
+/* =====================
+   LATEST BLOG SECTION
+===================== */
+
+.latest-blog {
+  padding: 70px 0;
+}
+.latest-blog .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.latest-blog .section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.latest-blog .section-title h2 {
+  font-size: 36px;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.latest-blog .section-title h2::after {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: 60px;
+  height: 3px;
+  background: #e7ab3c;
+  content: "";
+  transform: translateX(-50%);
+}
+.latest-blog .blog-grid {
+margin-left: 60px;
+}
+
+/* GRID 3 CỘT */
+.latest-blog .row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.single-latest-blog {
+  background: #fff;
+}
+
+.single-latest-blog img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* TEXT */
+.latest-text {
+  padding-top: 25px;
+}
+
+.latest-text .tag-list {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #999;
+}
+
+.latest-text h4 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin-bottom: 15px;
+  color: #252525;
+}
+
+.latest-text p {
+  color: #636363;
+  line-height: 26px;
+}
+
+/* =====================
+   BENEFIT ITEMS
+===================== */
+
+.benefit-items {
+  margin-top: 60px;
+  border: 1px solid #ebebeb;
+}
+
+.benefit-items .row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.single-benefit {
+  display: flex;
+  align-items: center;
+  padding: 30px 40px;
+  border-right: 1px solid #f3f4f0;
+}
+
+.single-benefit:last-child {
+  border-right: none;
+}
+
+.single-benefit img {
+  width: 40px;
+}
+
+.sb-text {
+  margin-left: 20px;
+}
+
+.sb-text h6 {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  color: #252525;
+}
+
+.sb-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #636363;
+}

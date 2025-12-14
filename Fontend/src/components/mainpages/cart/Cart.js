@@ -1,7 +1,8 @@
 import React, { useContext, useState, useEffect } from "react";
 import { GlobalState } from "../../../GlobalState";
 import axios from "axios";
-import { PayPalButton } from "react-paypal-button-v2";
+import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+
 
 function Cart() {
     const state = useContext(GlobalState);
@@ -128,27 +129,41 @@ function Cart() {
             <div className="total">
                 <h3>Total: {VND.format(total)}</h3>
 
-                <PayPalButton
-                    amount={(total / 24000).toFixed(2)} 
-                    currency="USD"
-                    onSuccess={(details, data) => {
-                        console.log("PayPal transaction success:", details, data);
-                        tranSuccess(details, data);
-                    }}
-                    onError={(err) => {
-                        console.error("PayPal error:", err);
-                        alert("PayPal payment failed, please try again.");
-                    }}
-                    onCancel={(data) => {
-                        console.warn("Payment cancelled:", data);
-                        alert("Payment was cancelled.");
-                    }}
-                    options={{
-                        clientId:
-                            "AQEQXQf8M8sJTXR4x2pd0LZ9DBOZRFvuxtWeMIwvhZ6oWHZQOYFATsPdffdgJGF8xemvb6Ri5bLw7b_2", 
-                        currency: "USD",
-                    }}
-                />
+              <PayPalScriptProvider
+    options={{
+        "client-id": "sb",
+        currency: "USD",
+    }}
+    >
+    <PayPalButtons
+        style={{ layout: "vertical" }}
+        createOrder={(data, actions) => {
+        return actions.order.create({
+            purchase_units: [
+            {
+                amount: {
+                value: (total / 24000).toFixed(2),
+                },
+            },
+            ],
+        });
+        }}
+        onApprove={(data, actions) => {
+        return actions.order.capture().then((details) => {
+            tranSuccess(details, data);
+        });
+        }}
+        onCancel={(data) => {
+        alert("Payment was cancelled");
+        }}
+        onError={(err) => {
+        console.error("PayPal error:", err);
+        alert("PayPal payment failed");
+        }}
+    />
+    </PayPalScriptProvider>
+
+
             </div>
         </div>
     );

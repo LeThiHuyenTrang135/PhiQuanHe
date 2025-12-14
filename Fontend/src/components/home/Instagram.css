@@ -1,0 +1,65 @@
+/* ================== INSTAGRAM ================== */
+.instagram-photo {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.instagram-photo .insta-item {
+  width: 16.66%;
+  height: 320px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.instagram-photo .insta-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.instagram-photo .insta-item:hover::before {
+  opacity: 1;
+}
+
+.instagram-photo .inside-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  opacity: 0;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+.instagram-photo .insta-item:hover .inside-text {
+  opacity: 1;
+}
+
+.instagram-photo .inside-text i {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.instagram-photo .inside-text h5 a {
+  color: #fff;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .instagram-photo .insta-item {
+    width: 50%;
+  }
+}
+
+@media (max-width: 480px) {
+  .instagram-photo .insta-item {
+    width: 100%;
+  }
+}
