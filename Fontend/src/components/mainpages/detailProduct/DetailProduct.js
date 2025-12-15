@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { GlobalState } from "../../../GlobalState";
 import { Link } from "react-router-dom";
 import ProductItem from "../utils/productitem/ProductItem";
+import Footer from "../../footer/Footer";
 
 function DetailProduct() {
     const params = useParams();
@@ -38,7 +39,7 @@ function DetailProduct() {
                     <p>{detailProduct.content}</p>
                     <p>Sold: {detailProduct.sold}</p>
                     <Link
-                        to="/card"
+                        to="/cart"
                         className="cart"
                         onClick={() => addCart(detailProduct)}
                     >
@@ -46,6 +47,7 @@ function DetailProduct() {
                     </Link>
                 </div>
             </div>
+               
             <div>
                 <h2 className="Related">Related products</h2>
                 <div className="products">
@@ -56,6 +58,7 @@ function DetailProduct() {
                     })}
                 </div>
             </div>
+         <Footer />
         </>
     );
 }

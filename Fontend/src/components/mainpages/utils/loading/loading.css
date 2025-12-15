@@ -1,28 +1,61 @@
 .load-page {
-    background: #fff;
-    overflow: hidden;
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 9999;
 }
 
-.loader {
-    width: 300px;
-    height: 300px;
-    margin: auto;
+#loader {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 175px;
+  height: 175px;
 }
 
-.loader div {
-    width: calc(100% - 15px);
-    height: calc(100% - 15px);
-    border: 2px solid #fff;
-    border-top: 2px solid #12b3cf;
-    border-radius: 50%;
-    animation: rotate 10s linear infinite alternate-reverse;
+#loader .dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 87.5px;
+  height: 100%;
 }
 
-@keyframes rotate {
-    50% {
-        transform: rotate(80deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+#loader .dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: load 0.8s linear infinite;
+}
+
+/* xoay từng dot */
+#loader .dot:nth-child(1) { transform: rotate(45deg); }
+#loader .dot:nth-child(2) { transform: rotate(90deg); }
+#loader .dot:nth-child(3) { transform: rotate(135deg); }
+#loader .dot:nth-child(4) { transform: rotate(180deg); }
+#loader .dot:nth-child(5) { transform: rotate(225deg); }
+#loader .dot:nth-child(6) { transform: rotate(270deg); }
+#loader .dot:nth-child(7) { transform: rotate(315deg); }
+#loader .dot:nth-child(8) { transform: rotate(360deg); }
+
+/* màu + delay */
+#loader .dot:nth-child(1)::before { background: #00ff80; animation-delay: 0.1s; }
+#loader .dot:nth-child(2)::before { background: #00ffea; animation-delay: 0.2s; }
+#loader .dot:nth-child(3)::before { background: #00aaff; animation-delay: 0.3s; }
+#loader .dot:nth-child(4)::before { background: #0040ff; animation-delay: 0.4s; }
+#loader .dot:nth-child(5)::before { background: #2a00ff; animation-delay: 0.5s; }
+#loader .dot:nth-child(6)::before { background: #9500ff; animation-delay: 0.6s; }
+#loader .dot:nth-child(7)::before { background: magenta; animation-delay: 0.7s; }
+#loader .dot:nth-child(8)::before { background: #ff0095; animation-delay: 0.8s; }
+
+/* 🔥 KEYFRAMES BỊ THIẾU */
+@keyframes load {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
 }

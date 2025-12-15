@@ -1,68 +1,107 @@
+/* ========== LOGIN PAGE ========== */
 .login-page {
-    max-width: 500px;
-    border: 2px solid white;
-    border-radius: 5px;
-    padding: 30px;
-    margin: 50px auto;
-    background: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* ẢNH NỀN */
+  background-image: url("/public/img/nennoen.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
 }
 
+/* LỚP PHỦ MỜ (overlay) */
+/* .login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* chỉnh độ tối */
+ */
+
+/* FORM NỔI LÊN TRÊN */
+.login-page form {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ========== FORM ========== */
+.login-page form {
+  width: 380px;
+  background: #ffffff77;
+  padding: 40px 35px;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== TITLE ========== */
 .login-page h2 {
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #033b44;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #333;
 }
 
+/* ========== LABEL ========== */
 .login-page h3 {
-    font-style: normal;
-    font-size: medium;
-    color: #033b44;
-    margin: 0;
-    margin-top: 10px;
-}
-.login-page {
-    background-color: #12b3cf;
-}
-.login-page form input,
-.login-page form button {
-    width: 100%;
-    height: 40px;
-    margin: 0 0 10px 0;
-    padding: 0 5px;
-    outline: #033b44;
-    border: 1px solid #033b44;
+  font-size: 14px;
+  margin-bottom: 6px;
+  margin-top: 18px;
+  color: #555;
 }
 
-.login-page form .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* ========== INPUT ========== */
+.login-page input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
 }
 
-.login-page form button {
-    width: 150px;
-    background: #033b44;
-    color: white;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-}
-.login-page form button:hover {
-    width: 150px;
-    background: white;
-    color: #033b44;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+.login-page input:focus {
+  border-color: #9b4d96;
+  box-shadow: 0 0 0 3px rgba(155, 77, 150, 0.2);
 }
 
-.login-page form a {
-    color: #033b44;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    text-decoration: underline;
+/* ========== BUTTON + LINK ========== */
+.login-page .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 25px;
 }
-.login-page form a:hover {
-    color: #01171b;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    text-decoration: underline;
+
+/* LOGIN BUTTON */
+.login-page button {
+  padding: 12px 28px;
+  background: #9b4d96;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-page button:hover {
+  background: #6a0572;
+}
+
+/* REGISTER LINK */
+.login-page a {
+  font-size: 14px;
+  color: #9b4d96;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-page a:hover {
+  text-decoration: underline;
 }

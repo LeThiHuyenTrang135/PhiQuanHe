@@ -73,38 +73,49 @@ function Products() {
         );
 
     return (
-        <>
-        <div id="product-section">
-        <Hero />
-      {/* BANNER SLIDER */}
-  
+  <>
+    <div id="product-section">
+         {!isAdmin && (
+      <>
+      <Hero />
+      </>
+    )}
 
-      {/* GRID SẢN PHẨM CŨ – GIỮ NGUYÊN */}
-            <Filters />
 
-            {isAdmin && (
-                <div className="delete-all">
-                    <span>
-                        <span>Select all</span>
-                        <input
-                            type="checkbox"
-                            checked={isCheck}
-                            onChange={checkAll}
-                        />
-                        <button onClick={deleteAll}>Delete All</button>
-                    </span>
-                </div>
-            )}
-    <Banner products={products.slice(0, 8)} />
-            <LoadMore />
-            {products.length === 0 && <Loading />}
-            </div>
-             <Instagram />
-    <LatestBlog />
+      <Filters />
+
+      {isAdmin && (
+        <div className="delete-all">
+          <span>
+            <span>Select all</span>
+            <input
+              type="checkbox"
+              checked={isCheck}
+              onChange={checkAll}
+            />
+            <button onClick={deleteAll}>Delete All</button>
+          </span>
+        </div>
+      )}
+
+      <Banner products={products.slice(0, 8)} />
+      <LoadMore />
+
+      {products.length === 0 && <Loading />}
+    </div>
+
+    {/* 👇 CHỈ HIỆN CHO USER */}
+    {!isAdmin && (
+      <>
+        <Instagram />
+        <LatestBlog />
+      </>
+    )}
 
     <Footer />
-        </>
-    );
+  </>
+);
+
 }
 
 export default Products;

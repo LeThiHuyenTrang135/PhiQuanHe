@@ -1,6 +1,6 @@
 .history-page{
     overflow-x: auto;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 .history-page h2, h4 {
@@ -27,7 +27,7 @@ th, td {
 }
 
 table a {
-    color: yellow;
+    color: rgb(8, 58, 132);
     font-weight: bold;
 }
 
@@ -35,4 +35,27 @@ table a {
     width: 70px;
     height: 100px;
     object-fit: cover;
+}
+.footer-wrapper {
+  margin-top: 600px;
+}
+
+.history-page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history-page th,
+.history-page td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.history-page th {
+  background: #3f96be;
+}
+
+.history-page img {
+  display: block;
 }

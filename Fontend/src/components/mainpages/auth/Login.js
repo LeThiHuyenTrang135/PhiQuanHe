@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import Snowfall from "react-snowfall";
 
 function Login() {
     const [user, setUser] = useState({
@@ -28,6 +29,11 @@ function Login() {
 
     return (
         <div className="login-page">
+                  <Snowfall
+        snowflakeCount={150}
+        color="white"
+        radius={[0.5, 3]}
+      />
             <form onSubmit={loginSubmit}>
                 <h2>Login</h2>
                 <h3>Email</h3>

@@ -1,76 +1,97 @@
-import React, {useState, useEffect, useContext} from 'react'
-import {useParams} from 'react-router-dom'
-import {GlobalState} from '../../../GlobalState'
+import React, { useState, useEffect, useContext } from "react";
+import { useParams } from "react-router-dom";
+import { GlobalState } from "../../../GlobalState";
+import Footer from "../../footer/Footer";
 
 function OrderDetails() {
-  const state = useContext(GlobalState)
-  const [history] = state.userAPI.history
-  const [orderDetails, setOrderDetails] = useState([])
+  const state = useContext(GlobalState);
+  const [history] = state.userAPI.history;
+  const [orderDetails, setOrderDetails] = useState(null);
 
-  const params = useParams()
+  const params = useParams();
+
   useEffect(() => {
-    if(params.id) {
-      history.forEach(item => {
-        if(item._id === params.id) setOrderDetails(item)
-      })
+    if (params.id && history.length > 0) {
+      const foundOrder = history.find(
+        (item) => item._id === params.id
+      );
+      setOrderDetails(foundOrder || null);
     }
-  }, [params.id, history])
+  }, [params.id, history]);
 
-const VND = new Intl.NumberFormat('vi-VN', {
-    style: 'currency',
-    currency: 'VND',
+  if (!orderDetails) return null;
+
+  // ✅ FORMAT ADDRESS SAU KHI ĐÃ CÓ orderDetails
+  const fullAddress = orderDetails.address?.address
+    ? `${orderDetails.address.address.address_line_1}, 
+       ${orderDetails.address.address.admin_area_2}, 
+       ${orderDetails.address.address.admin_area_1}, 
+       ${orderDetails.address.address.country_code}`
+    : "N/A";
+
+  const VND = new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
   });
 
-  console.log(orderDetails)
-
-  if(orderDetails.length === 0 ) return null
-
   return (
-    <div className="history-page">
-      <table>
+    <div className="history-page" style={{ marginTop: "80px" }}>
+      {/* ===== CUSTOMER INFO ===== */}
+      <table className="order-info">
         <thead>
           <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Address</th>
-              <th>Phone Number</th>
+            <th>Customer Name</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Order Date</th>
           </tr>
         </thead>
         <tbody>
-            <tr>
-              <td>{orderDetails.name}</td>
-              <td>{orderDetails.email}</td>
-              <td>{orderDetails.address}</td>
-              <td>{orderDetails.phonenumber}</td>
-            </tr>
-        </tbody>
-      </table>
-      <table style={{margin: "30px 0px"}}>
-        <thead>
           <tr>
-              <th></th>
-              <th>Product</th>
-              <th>Quantity</th>
-              <th>Price</th>
+            <td>{orderDetails.name}</td>
+            <td>{orderDetails.email}</td>
+            <td>{fullAddress}</td>
+            <td>
+              {new Date(orderDetails.createdAt).toLocaleDateString("vi-VN")}
+            </td>
           </tr>
-        </thead>
-        <tbody>
-            {
-              orderDetails.cart.map(item => (
-                <tr key={item._id}>
-                  <td><img src={item.images.url} /></td>
-                  <td>{item.title}</td>
-                  <td>{item.quantity}</td>
-                  <td>{VND.format(item.price * item.quantity)}</td>
-                </tr>
-              ))
-            }
         </tbody>
       </table>
-    </div>
 
-    
-  )
+      {/* ===== PRODUCT LIST ===== */}
+      <table className="order-products" style={{ margin: "50px 0" }}>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {orderDetails.cart.map((item) => (
+            <tr key={item._id}>
+              <td>
+                <img
+                  src={item.images.url}
+                  alt={item.title}
+                  style={{ width: "80px" }}
+                />
+              </td>
+              <td>{item.title}</td>
+              <td>{item.quantity}</td>
+              <td>{VND.format(item.price * item.quantity)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {/* ===== FOOTER ===== */}
+      <div style={{ marginTop: "80px" }}>
+        <Footer />
+      </div>
+    </div>
+  );
 }
 
-export default OrderDetails
+export default OrderDetails;

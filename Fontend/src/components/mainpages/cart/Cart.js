@@ -2,171 +2,181 @@ import React, { useContext, useState, useEffect } from "react";
 import { GlobalState } from "../../../GlobalState";
 import axios from "axios";
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
-
+import Footer from "../../footer/Footer";
+import "./cart.css";
 
 function Cart() {
-    const state = useContext(GlobalState);
-    const [cart, setCart] = state.userAPI.cart;
-    const [token] = state.token;
-    const [total, setTotal] = useState(0);
+  const state = useContext(GlobalState);
+  const [cart, setCart] = state.userAPI.cart;
+  const [token] = state.token;
+  const [total, setTotal] = useState(0);
 
-    useEffect(() => {
-        const getTotal = () => {
-            const total = cart.reduce((prev, item) => {
-                return prev + item.price * item.quantity;
-            }, 0);
-            setTotal(total);
-        };
-        getTotal();
-    }, [cart]);
+  useEffect(() => {
+    const totalPrice = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+    setTotal(totalPrice);
+  }, [cart]);
 
-    const addToCart = async (newCart = cart) => {
-        await axios.patch(
-            "/user/addcart",
-            { cart: newCart },
-            { headers: { Authorization: token } }
-        );
-    };
+  const addToCart = async (newCart) => {
+    await axios.patch(
+      "/user/addcart",
+      { cart: newCart },
+      { headers: { Authorization: token } }
+    );
+  };
 
-    const increment = (id) => {
-        const newCart = cart.map((item) =>
-            item._id === id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-        setCart(newCart);
-        addToCart(newCart);
-    };
+  const increment = (id) => {
+    const newCart = cart.map((item) =>
+      item._id === id ? { ...item, quantity: item.quantity + 1 } : item
+    );
+    setCart(newCart);
+    addToCart(newCart);
+  };
 
-    const decrement = (id) => {
-        const newCart = cart.map((item) =>
-            item._id === id
-                ? { ...item, quantity: item.quantity > 1 ? item.quantity - 1 : 1 }
-                : item
-        );
-        setCart(newCart);
-        addToCart(newCart);
-    };
+  const decrement = (id) => {
+    const newCart = cart.map((item) =>
+      item._id === id
+        ? { ...item, quantity: Math.max(1, item.quantity - 1) }
+        : item
+    );
+    setCart(newCart);
+    addToCart(newCart);
+  };
 
-    const removeProduct = (id) => {
-        if (window.confirm("Do you want to delete this product?")) {
-            const newCart = cart.filter((item) => item._id !== id);
-            setCart(newCart);
-            addToCart(newCart);
-        }
-    };
+  const removeProduct = (id) => {
+    if (window.confirm("Remove this product?")) {
+      const newCart = cart.filter((item) => item._id !== id);
+      setCart(newCart);
+      addToCart(newCart);
+    }
+  };
 
-    const tranSuccess = async (details, data) => {
-        try {
-            console.log("PayPal details:", details);
-            console.log("PayPal data:", data);
-            console.log("Sending cart to backend:", cart);
+  const VND = new Intl.NumberFormat("vi-VN", {
+    style: "currency",
+    currency: "VND",
+  });
 
-            await axios.post(
-                "/api/payment",
-                {
-                    cart,
-                    paymentID: data.orderID,
-                    address: details.purchase_units[0].shipping,
-                },
-                { headers: { Authorization: token } }
-            );
+  if (cart.length === 0) {
+    return <h2 className="empty-cart">🛒 Cart Empty</h2>;
+  }
+const tranSuccess = async (details, data) => {
+  try {
+    await axios.post(
+      "/api/payment",
+      {
+        cart,
+        paymentID: data.orderID,
+        address: details.purchase_units[0].shipping,
+      },
+      {
+        headers: { Authorization: token },
+      }
+    );
 
-            setCart([]);
-            addToCart([]);
-            alert("You have successfully placed an order!");
-        } catch (err) {
-            console.error("Payment error:", err.response?.data || err.message);
-            alert(err.response?.data?.msg || "Payment failed!");
-        }
-    };
+    setCart([]);
+    await addToCart([]);
 
-    const VND = new Intl.NumberFormat("vi-VN", {
-        style: "currency",
-        currency: "VND",
-    });
+    alert("🎉 Payment successful!");
+  } catch (err) {
+    console.error(err);
+    alert("❌ Payment failed");
+  }
+};
 
-    if (cart.length === 0)
-        return (
-            <h2
-                style={{
-                    textAlign: "center",
-                    fontSize: "3rem",
-                    color: "#033b44",
-                    marginTop: "5rem",
-                }}
-            >
-                🛒 Cart Empty
-            </h2>
-        );
+  return (
+    <>
+      <div className="shopping-cart">
+        <table className="cart-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
 
-    return (
-        <div className="cart-page">
-            {cart.map((product) => (
-                <div className="detail cart" key={product._id}>
-                    <img src={product.images.url} alt="" />
-
-                    <div className="box-detail">
-                        <h2>{product.title}</h2>
-                        <h3>{VND.format(product.price * product.quantity)}</h3>
-                        <p>{product.description}</p>
-                        <p>{product.content}</p>
-
-                        <div className="amount">
-                            <button onClick={() => decrement(product._id)}>-</button>
-                            <span>{product.quantity}</span>
-                            <button onClick={() => increment(product._id)}>+</button>
-                        </div>
-
-                        <div
-                            className="delete"
-                            onClick={() => removeProduct(product._id)}
-                        >
-                            X
-                        </div>
-                    </div>
-                </div>
+          <tbody>
+            {cart.map((item) => (
+              <tr key={item._id}>
+                <td>
+                  <img src={item.images.url} alt={item.title} />
+                </td>
+                <td>{item.title}</td>
+                <td>{VND.format(item.price)}</td>
+                <td>
+                  <div className="qty-box">
+                    <button onClick={() => decrement(item._id)}>-</button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => increment(item._id)}>+</button>
+                  </div>
+                </td>
+                <td>{VND.format(item.price * item.quantity)}</td>
+                <td>
+                  <span
+                    className="remove-btn"
+                    onClick={() => removeProduct(item._id)}
+                  >
+                    ✕
+                  </span>
+                </td>
+              </tr>
             ))}
+          </tbody>
+        </table>
 
-            <div className="total">
-                <h3>Total: {VND.format(total)}</h3>
+        {/* TOTAL + PAYPAL */}
+<div className="cart-summary">
+  <h3>Total: {VND.format(total)}</h3>
 
-              <PayPalScriptProvider
-    options={{
+  <div className="paypal-box">
+    <PayPalScriptProvider
+      options={{
         "client-id": "sb",
         currency: "USD",
-    }}
+      }}
     >
-    <PayPalButtons
-        style={{ layout: "vertical" }}
-        createOrder={(data, actions) => {
-        return actions.order.create({
+      <PayPalButtons
+        style={{
+          layout: "vertical",
+          color: "gold",
+          shape: "rect",
+          label: "paypal",
+          height: 40,   // 👈 nhỏ lại
+        }}
+        createOrder={(data, actions) =>
+          actions.order.create({
             purchase_units: [
-            {
+              {
                 amount: {
-                value: (total / 24000).toFixed(2),
+                  value: (total / 24000).toFixed(2),
                 },
-            },
+              },
             ],
-        });
-        }}
-        onApprove={(data, actions) => {
-        return actions.order.capture().then((details) => {
+          })
+        }
+        onApprove={(data, actions) =>
+          actions.order.capture().then((details) => {
             tranSuccess(details, data);
-        });
-        }}
-        onCancel={(data) => {
-        alert("Payment was cancelled");
-        }}
-        onError={(err) => {
-        console.error("PayPal error:", err);
-        alert("PayPal payment failed");
-        }}
-    />
+          })
+        }
+      />
     </PayPalScriptProvider>
+  </div>
+</div>
 
+      </div>
 
-            </div>
-        </div>
-    );
+      {/* FOOTER */}
+      <div className="footer-wrapper">
+        <Footer />
+      </div>
+    </>
+  );
 }
 
 export default Cart;

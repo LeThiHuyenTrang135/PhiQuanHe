@@ -1,62 +1,67 @@
-import React, {useContext, useEffect} from 'react'
-import {GlobalState} from '../../../GlobalState'
-import {Link} from 'react-router-dom'
-import axios from 'axios'
+import React, { useContext, useEffect } from "react";
+import { GlobalState } from "../../../GlobalState";
+import { Link } from "react-router-dom";
+import axios from "axios";
+import Footer from "../../footer/Footer";
 
 function OrderHistory() {
-  const state = useContext(GlobalState)
-  const [history, setHistory] = state.userAPI.history
-  const [isAdmin] = state.userAPI.isAdmin
-  const [token] = state.token
- 
+  const state = useContext(GlobalState);
+  const [history, setHistory] = state.userAPI.history;
+  const [isAdmin] = state.userAPI.isAdmin;
+  const [token] = state.token;
+
   useEffect(() => {
-    if(token) {
-        const getHistory = async() => {
-            if(isAdmin){ 
-                const res = await axios.get('/api/payment', {
-                    headers: {Authorization: token}
-                })
+    if (token) {
+      const getHistory = async () => {
+        const res = isAdmin
+          ? await axios.get("/api/payment", {
+              headers: { Authorization: token },
+            })
+          : await axios.get("/user/history", {
+              headers: { Authorization: token },
+            });
 
-                setHistory(res.data)
-            }else{
-                const res = await axios.get('/user/history', {
-                    headers: {Authorization: token}
-                })
-                setHistory(res.data)
-            }
-        }
+        setHistory(res.data);
+      };
 
-        getHistory()
+      getHistory();
     }
-  }, [token, isAdmin, setHistory])
+  }, [token, isAdmin, setHistory]);
 
   return (
     <div className="history-page">
-        <h2>History</h2>
+      <h2>History</h2>
+      <h4>You have {history.length} ordered</h4>
 
-        <h4>You have {history.length} ordered</h4>
+      <table>
+        <thead>
+          <tr>
+            {isAdmin && <th>Customer Name</th>}
+            <th>Payment ID</th>
+            <th>Date of Purchased</th>
+            <th>Action</th>
+          </tr>
+        </thead>
 
-        <table>
-            <thead>
-                <tr>
-                    <th style={{fontWeight: "bold", color: "black"}}>Payment ID</th>
-                    <th style={{fontWeight: "bold", color: "black"}}>Date of Purchased</th>
-                </tr>
-            </thead>
-            <tbody style={{color: 'black'}}>
-                {
-                    history.map(items => (
-                        <tr key={items._id}>
-                            <td>{items.user_id}</td>
-                            <td>{new Date(items.createdAt).toLocaleDateString()}</td>
-                            <td><Link to={`/history/${items._id}`}>View</Link></td>
-                        </tr>
-                    ))
-                }
-            </tbody>
-        </table>
+        <tbody>
+          {history.map((item) => (
+            <tr key={item._id}>
+              {isAdmin && <td>{item.name}</td>}
+              <td>{item.user_id}</td>
+              <td>{new Date(item.createdAt).toLocaleDateString()}</td>
+              <td>
+                <Link to={`/history/${item._id}`}>View</Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div className="footer-wrapper">
+        <Footer />
+      </div>
     </div>
-  )
+  );
 }
 
-export default OrderHistory
+export default OrderHistory;

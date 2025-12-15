@@ -68,3 +68,44 @@ textarea {
     text-align: center;
     margin-bottom: 20px;
 }
+/* Khung upload */
+.product-upload {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Khung preview ảnh */
+.file-img {
+  position: relative;
+  width: 200px;        /* 👈 kích thước cố định */
+  height: 200px;       /* 👈 kích thước cố định */
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+  background: #f9f9f9;
+}
+
+/* Ảnh bên trong */
+.file-img img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;   /* 👈 KHÔNG MÉO ẢNH */
+  display: block;
+}
+
+/* Nút X xoá ảnh */
+.file-img span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+  cursor: pointer;
+}

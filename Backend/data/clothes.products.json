@@ -1,240 +1,142 @@
-[{
-  "_id": {
-    "$oid": "67603cb213787b4f51690321"
+[
+  {
+    "product_id": "01",
+    "title": "Áo Lụa Thượng Hạng La Rosa",
+    "price": 70000000,
+    "description": "Thiết kế áo lụa cao cấp mang phong cách tối giản, tôn vinh vẻ đẹp thanh lịch và đẳng cấp của người mặc.",
+    "content": "Sản phẩm được chế tác từ lụa tự nhiên tuyển chọn, bề mặt mềm mịn, thoáng mát và có độ rũ hoàn hảo. Phù hợp cho sự kiện sang trọng, tiệc tối hoặc phong cách doanh nhân cao cấp. Có nhiều màu sắc và kích thước.",
+    "images": {
+      "public_id": "test/yh1ecclfcxide4xvydbm",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765808897/ao-lua-dep-xinh_p0pem1.jpg"
+    },
+    "category": "6760142413787b4f5168ffce",
+    "checked": false,
+    "sold": 0
   },
-  "product_id": "01",
-  "title": "áo số 1",
-  "price": 70000000,
-  "description": "Áo 1 đẹp lắm mua đi",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/yh1ecclfcxide4xvydbm",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360246/test/yh1ecclfcxide4xvydbm.jpg"
+  {
+    "product_id": "02",
+    "title": "Túi Xách Da Thật Cao Cấp",
+    "price": 450000,
+    "description": "Túi xách da thật thiết kế tinh tế, mang phong cách sang trọng và hiện đại.",
+    "content": "Chất liệu da thật cao cấp, bền bỉ theo thời gian. Kiểu dáng thanh lịch, phù hợp cho công sở, dạo phố hoặc gặp gỡ đối tác.",
+    "images": {
+      "public_id": "test/uivfs3npu6enbecqhnlz",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765808952/ach-nu-cong-so-thoi-trang-di-lam-yuumy-seasand-ytx41-mau-hong-phan__2__97f7ec41ec514757b331f1d0fb7de97c_master_c2dees.jpg"
+    },
+    "category": "67603b9813787b4f51690317",
+    "checked": false,
+    "sold": 0
   },
-  "category": "6760142413787b4f5168ffce",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:44:02.005Z"
+  {
+    "product_id": "03",
+    "title": "Quần Âu Thanh Lịch La Rosa",
+    "price": 453000,
+    "description": "Quần âu thiết kế chuẩn form, mang đến vẻ ngoài chỉn chu và sang trọng.",
+    "content": "Chất liệu cao cấp, đứng form, ít nhăn. Dễ phối với áo sơ mi, áo kiểu hoặc blazer cho phong cách công sở hiện đại.",
+    "images": {
+      "public_id": "test/gjs7yozbr4uoq2apakpk",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765808989/quan-au-nam-insidemen-itr01603__3__dabdc81cc494440fb34c67d337a904db_2a27260afe2944c491545e01caf0fe5c_ghokdb.jpg"
+    },
+    "category": "676038e713787b4f51690261",
+    "checked": false,
+    "sold": 0
   },
-  "updatedAt": {
-    "$date": "2024-12-16T14:44:02.005Z"
+  {
+    "product_id": "04",
+    "title": "Giày Da Cao Cấp",
+    "price": 290000,
+    "description": "Giày da phong cách lịch lãm, phù hợp cho doanh nhân và sự kiện trang trọng.",
+    "content": "Thiết kế tinh xảo, da mềm mại, đế êm ái giúp di chuyển thoải mái cả ngày. Phù hợp đi làm, hội họp và tiệc sang trọng.",
+    "images": {
+      "public_id": "test/a5teqmzfjzrh4mlmn8ky",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809062/z5818579971397-4b3c711024b737e794bdad4d1b807ed0-4523.webp_slt3jl.jpg"
+    },
+    "category": "67603b9113787b4f51690312",
+    "checked": false,
+    "sold": 0
   },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603d0813787b4f51690326"
+  {
+    "product_id": "05",
+    "title": "Mũ Thời Trang Cổ Điển",
+    "price": 34000,
+    "description": "Mũ thời trang phong cách tối giản, dễ phối nhiều trang phục.",
+    "content": "Thiết kế gọn nhẹ, thoáng khí, phù hợp sử dụng hằng ngày hoặc khi dạo phố, du lịch.",
+    "images": {
+      "public_id": "test/mp7pdomlbxrfptxwibyo",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809113/mu-luoi-trai-local-brand-dep-mau-be-1_pgfqk6.jpg"
+    },
+    "category": "67603b9c13787b4f5169031c",
+    "checked": false,
+    "sold": 0
   },
-  "product_id": "02",
-  "title": "túi số 1",
-  "price": 450000,
-  "description": "Túi số 1 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/uivfs3npu6enbecqhnlz",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360331/test/uivfs3npu6enbecqhnlz.jpg"
+  {
+    "product_id": "06",
+    "title": "Váy Dạ Hội Cao Cấp La Rosa",
+    "price": 3421000,
+    "description": "Váy dạ hội sang trọng, tôn dáng và đầy quyến rũ.",
+    "content": "Chất liệu cao cấp, đường may tinh xảo, mang lại vẻ đẹp thanh lịch và nổi bật trong mọi sự kiện quan trọng.",
+    "images": {
+      "public_id": "test/vyhios5zuswrrs0dtkx9",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809170/ldd301_osbefl.jpg"
+    },
+    "category": "67603b8d13787b4f5169030d",
+    "checked": false,
+    "sold": 0
   },
-  "category": "67603b9813787b4f51690317",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:45:28.498Z"
+  {
+    "product_id": "07",
+    "title": "Váy Thời Trang Thanh Lịch",
+    "price": 176000,
+    "description": "Váy thiết kế nhẹ nhàng, trẻ trung và tinh tế.",
+    "content": "Dễ mặc, dễ phối đồ, phù hợp đi làm, đi chơi hoặc dạo phố hằng ngày.",
+    "images": {
+      "public_id": "test/f8xmaxxweecvhpntmbbq",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765808746/ao-so-mi-trang-tay-dai-la460-4_fctxfr.jpg"
+    },
+    "category": "6760142413787b4f5168ffce",
+    "checked": false,
+    "sold": 0
   },
-  "updatedAt": {
-    "$date": "2024-12-16T14:45:28.498Z"
+  {
+    "product_id": "08",
+    "title": "Áo Kiểu Thiết Kế Cao Cấp",
+    "price": 673000,
+    "description": "Áo kiểu thời trang mang phong cách hiện đại và sang trọng.",
+    "content": "Chất liệu mềm mại, tôn dáng, phù hợp cả phong cách công sở lẫn casual cao cấp.",
+    "images": {
+      "public_id": "test/jo5gcj40tvolt3dwmakv",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809251/ao-kieu-nu-cong-so-han-quoc-peplum-dep_hpux9s.jpg"
+    },
+    "category": "6760142413787b4f5168ffce",
+    "checked": false,
+    "sold": 0
   },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603d3113787b4f5169032b"
+  {
+    "product_id": "09",
+    "title": "Giày Thời Trang Cao Cấp",
+    "price": 567000,
+    "description": "Giày thời trang năng động, kết hợp giữa tiện dụng và phong cách.",
+    "content": "Thiết kế hiện đại, đế nhẹ và êm, phù hợp đi chơi, dạo phố hoặc phong cách street-style.",
+    "images": {
+      "public_id": "test/vblregsywmwqajh0kwly",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809296/giay-thoi-trang_kvaahc.jpg"
+    },
+    "category": "67603b9113787b4f51690312",
+    "checked": false,
+    "sold": 0
   },
-  "product_id": "03",
-  "title": "quần số 1",
-  "price": 453000,
-  "description": "Quần số 1 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/gjs7yozbr4uoq2apakpk",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360374/test/gjs7yozbr4uoq2apakpk.jpg"
-  },
-  "category": "676038e713787b4f51690261",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:46:09.735Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:46:09.735Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603d5d13787b4f51690330"
-  },
-  "product_id": "04",
-  "title": "giày số",
-  "price": 290000,
-  "description": "Giàu số 1 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/a5teqmzfjzrh4mlmn8ky",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360418/test/a5teqmzfjzrh4mlmn8ky.jpg"
-  },
-  "category": "67603b9113787b4f51690312",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:46:53.118Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:46:53.118Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603d8213787b4f51690335"
-  },
-  "product_id": "05",
-  "title": "mũ số 1",
-  "price": 34000,
-  "description": "Mũ số 1 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/mp7pdomlbxrfptxwibyo",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360455/test/mp7pdomlbxrfptxwibyo.jpg"
-  },
-  "category": "67603b9c13787b4f5169031c",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:47:30.551Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:47:30.551Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603dbf13787b4f5169033b"
-  },
-  "product_id": "06",
-  "title": "váy số 1",
-  "price": 3421000,
-  "description": "Váy số 1 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/vyhios5zuswrrs0dtkx9",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360517/test/vyhios5zuswrrs0dtkx9.jpg"
-  },
-  "category": "67603b8d13787b4f5169030d",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:48:31.999Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:48:31.999Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603ded13787b4f51690340"
-  },
-  "product_id": "07",
-  "title": "váy số 2",
-  "price": 176000,
-  "description": "Áo số 2 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/f8xmaxxweecvhpntmbbq",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360562/test/f8xmaxxweecvhpntmbbq.jpg"
-  },
-  "category": "6760142413787b4f5168ffce",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:49:17.061Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:49:17.061Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603e0f13787b4f51690345"
-  },
-  "product_id": "08",
-  "title": "áo số 3",
-  "price": 673000,
-  "description": "Váy số 3 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/jo5gcj40tvolt3dwmakv",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360596/test/jo5gcj40tvolt3dwmakv.jpg"
-  },
-  "category": "6760142413787b4f5168ffce",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:49:51.255Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:49:51.255Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603e4813787b4f5169034a"
-  },
-  "product_id": "09",
-  "title": "giáy số 2",
-  "price": 567000,
-  "description": "Giày số 2 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/vblregsywmwqajh0kwly",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360653/test/vblregsywmwqajh0kwly.jpg"
-  },
-  "category": "67603b9113787b4f51690312",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:50:48.260Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:50:48.260Z"
-  },
-  "__v": 0
-},
-{
-  "_id": {
-    "$oid": "67603f8513787b4f51690360"
-  },
-  "product_id": "11",
-  "title": "mũ số 2",
-  "price": 232000,
-  "description": "Mũ số 2 đẹp lắm nha",
-  "content": "Có nhiều màu, nhiều kích thước lắm nha",
-  "images": {
-    "public_id": "test/wgdvqig1trux2mqh1f4i",
-    "url": "https://res.cloudinary.com/dwhulnjgk/image/upload/v1734360970/test/wgdvqig1trux2mqh1f4i.jpg"
-  },
-  "category": "67603b9c13787b4f5169031c",
-  "checked": false,
-  "sold": 0,
-  "createdAt": {
-    "$date": "2024-12-16T14:56:05.257Z"
-  },
-  "updatedAt": {
-    "$date": "2024-12-16T14:56:05.257Z"
-  },
-  "__v": 0
-}]
+  {
+    "product_id": "11",
+    "title": "Mũ Phong Cách Hiện Đại",
+    "price": 232000,
+    "description": "Mũ thời trang thiết kế hiện đại, tạo điểm nhấn cho outfit.",
+    "content": "Form chuẩn, chất liệu cao cấp, dễ phối với nhiều phong cách từ năng động đến thanh lịch.",
+    "images": {
+      "public_id": "test/wgdvqig1trux2mqh1f4i",
+      "url": "https://res.cloudinary.com/da90qq5or/image/upload/v1765809356/Mu-Noi-Beret-Nu-Xuan-He-Phong-Cach-Han-Quoc-Tre-Trung-MNN040-1_ykuvor.jpg"
+    },
+    "category": "67603b9c13787b4f5169031c",
+    "checked": false,
+    "sold": 0
+  }
+]
